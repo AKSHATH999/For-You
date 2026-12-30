@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080711" />
+  <meta name="description" content="A little surprise, written in code — made just for you." />
+  <title>For You ♡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23080711'/%3E%3Cpath d='M32 49s-16-9.8-19.5-20.5C9.8 20.1 15.6 13 23 13c4.2 0 7.2 2.2 9 5.2C33.8 15.2 36.8 13 41 13c7.4 0 13.2 7.1 10.5 15.5C48 39.2 32 49 32 49z' fill='none' stroke='%23FF83B8' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle ambient atmosphere -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-lavender"></div>
+    <div class="orb orb-deep"></div>
+    <canvas id="ambient-canvas"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Discreet persistent music controller (shown after first interaction) -->
+  <aside id="music-pill" class="music-pill" aria-label="Background music controls" hidden>
+    <div class="music-indicator" id="music-indicator" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <div class="music-meta">
+      <span class="music-title">Janiye</span>
+      <span class="music-status" id="music-status">Playing</span>
+    </div>
+    <div class="music-actions">
+      <button
+        type="button"
+        id="mute-btn"
+        class="icon-btn"
+        aria-label="Mute background music"
+        aria-pressed="false"
+        title="Mute / Unmute"
+      >
+        <svg class="icon icon-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg class="icon icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        id="pause-btn"
+        class="icon-btn"
+        aria-label="Pause background music"
+        aria-pressed="false"
+        title="Pause / Resume"
+      >
+        <svg class="icon icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="9" y1="6" x2="9" y2="18" />
+          <line x1="15" y1="6" x2="15" y2="18" />
+        </svg>
+        <svg class="icon icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="8 6 19 12 8 18 8 6" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Subtle chapter progress indicator (visible during Scenes 2–4) -->
+  <nav id="scene-progress" class="scene-progress" aria-label="Experience progress" hidden>
+    <span class="progress-dot" data-dot="welcome" aria-hidden="true"></span>
+    <span class="progress-dot" data-dot="code" aria-hidden="true"></span>
+    <span class="progress-dot" data-dot="video" aria-hidden="true"></span>
+    <span class="progress-dot" data-dot="ending" aria-hidden="true"></span>
+  </nav>
+
+  <main class="stage">
+    <!-- SCENE 1: THE WELCOME -->
+    <section id="scene-welcome" class="scene is-active" aria-label="Welcome">
+      <div class="welcome-card">
+        <p class="eyebrow">// made with love &amp; code</p>
+        <h1 class="welcome-title">Something special<br class="mobile-break" /> awaits you.</h1>
+        <p class="welcome-subtitle">A little surprise, made just for you.</p>
+        <div class="enter-wrap">
+          <span class="enter-halo" aria-hidden="true"></span>
+          <button type="button" id="enter-btn" class="enter-btn">
+            <span>Tap to enter</span>
+            <span class="heart-glyph" aria-hidden="true">♡</span>
+          </button>
+        </div>
+        <p class="sound-note">Turn your volume up a little</p>
+      </div>
+    </section>
+
+    <!-- SCENE 2: THE CODING INTRO -->
+    <section id="scene-code" class="scene" aria-label="Coding introduction" aria-hidden="true">
+      <div class="terminal-window">
+        <header class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="dot dot-pink"></span>
+            <span class="dot dot-lavender"></span>
+            <span class="dot dot-soft"></span>
+          </div>
+          <div class="terminal-title">love_letter.py</div>
+          <div class="terminal-lang">python</div>
+        </header>
+
+        <div class="terminal-body">
+          <div class="code-scroll">
+            <div class="line-numbers" id="line-numbers" aria-hidden="true"></div>
+            <pre class="code-block" aria-live="polite"><code id="typed-code"></code><span id="code-cursor" class="cursor" aria-hidden="true"></span></pre>
+          </div>
+
+          <div id="terminal-output" class="terminal-output" aria-live="polite">
+            <div class="run-line" id="run-line">
+              <span class="prompt-symbol" aria-hidden="true">›</span>
+              <span class="run-text">python love_letter.py</span>
+              <span class="run-pulse" aria-hidden="true"></span>
+            </div>
+            <p class="output-quote" id="output-quote">Some things are impossible to code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: VIDEO REVEAL -->
+    <section id="scene-video" class="scene" aria-label="Special moment video" aria-hidden="true">
+      <div class="video-stage">
+        <p class="video-kicker" id="video-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>output // her_moment</span>
+        </p>
+
+        <div class="video-frame-outer">
+          <div class="video-aura" aria-hidden="true"></div>
+          <div class="video-frame">
+            <video
+              id="moment-video"
+              src="assets/her-moment.mp4"
+              muted
+              playsinline
+              webkit-playsinline
+              preload="auto"
+              disablepictureinpicture
+              aria-label="A special muted video memory"
+            ></video>
+
+            <div class="video-progress-track" aria-hidden="true">
+              <div id="video-progress-bar" class="video-progress-bar"></div>
+            </div>
+
+            <div id="video-fallback" class="video-fallback" hidden>
+              <p class="fallback-message" id="video-fallback-message">Couldn’t load the video right now.</p>
+              <div class="fallback-actions">
+                <button type="button" id="video-retry-btn" class="ghost-btn">Try again</button>
+                <button type="button" id="video-continue-btn" class="ghost-btn primary">Continue ♡</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="video-caption">Every frame, my favourite.</p>
+      </div>
+    </section>
+
+    <!-- SCENE 4: ROMANTIC ENDING -->
+    <section id="scene-ending" class="scene" aria-label="Romantic ending" aria-hidden="true">
+      <div class="ending-card">
+        <div class="ending-heart-wrap" aria-hidden="true">
+          <svg class="ending-heart" viewBox="0 0 64 64" fill="none">
+            <path
+              d="M32 52S12 39.8 7.6 26.8C4.4 17.3 11.4 9 20.8 9c5.3 0 9.1 2.9 11.2 6.7C34.1 11.9 37.9 9 43.2 9 52.6 9 59.6 17.3 56.4 26.8 52 39.8 32 52 32 52z"
+              stroke="url(#heartGrad)"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <defs>
+              <linearGradient id="heartGrad" x1="8" y1="10" x2="56" y2="52" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF83B8" />
+                <stop offset="1" stop-color="#A995FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <h2 class="ending-title reveal-item" id="ending-title">
+          And then there is <span class="nowrap">you.&nbsp;<span class="heart-glyph" aria-hidden="true">♡</span></span>
+        </h2>
+
+        <p class="ending-subtitle reveal-item" id="ending-subtitle">
+          No algorithm could ever explain how someone can be this beautiful.
+        </p>
+
+        <div class="ending-code-card reveal-item" id="ending-code-card">
+          <pre class="ending-code" aria-live="polite"><code id="ending-typed-code"></code><span id="ending-cursor" class="cursor" aria-hidden="true"></span></pre>
+        </div>
+
+        <p class="ending-final reveal-item" id="ending-final">
+          You are my favourite creation of the <span class="nowrap">universe.&nbsp;<span class="heart-glyph" aria-hidden="true">♡</span></span>
+        </p>
+
+        <div class="ending-actions reveal-item" id="ending-actions">
+          <button type="button" id="replay-video-btn" class="ghost-btn primary">
+            Watch again <span aria-hidden="true">↺</span>
+          </button>
+          <button type="button" id="replay-all-btn" class="text-btn">
+            Replay from the beginning
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="noscript-banner">
+      Please enable JavaScript to experience this surprise.
+    </div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
